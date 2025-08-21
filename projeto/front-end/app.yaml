@@ -1,0 +1,13 @@
+runtime: nodejs20
+
+env_variables:
+  NEXT_PUBLIC_API_URL: "https://1-dot-adc-projeto-463122.oa.r.appspot.com/"
+
+#handlers:
+#url: /.*
+#cript: auto
+#secure: always
+
+automatic_scaling:
+  min_instances: 0
+  max_instances: 10

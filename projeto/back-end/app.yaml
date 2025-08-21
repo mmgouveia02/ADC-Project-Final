@@ -1,0 +1,5 @@
+runtime: java21 # Or java17, java21, depending on your Java version
+env_variables:
+  GOOGLE_GEMINI_API_KEY: AIzaSyBVsqHeqYeN1IYE-3FBPkCbinB-HHnyp1U # DO NOT COMMIT THIS DIRECTLY
+  GOOGLE_CLOUD_PROJECT_ID: adc-projeto-463122 # Optional, if you're using Vertex AI SDK
+  GOOGLE_CLOUD_LOCATION: us-central1 # Optional, if you're using Vertex AI SDK

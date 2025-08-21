@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change State - My Web App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      margin-bottom: 0.5rem;
+      color: #555;
+    }
+    input, select, button {
+      padding: 0.8rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+    input:focus, select:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+    button {
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .back-link {
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .back-link a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    .back-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Change State</h1>
+    <form id="changeStateForm">
+      <label for="targetUsername">Target Username:</label>
+      <input type="text" id="targetUsername" name="targetUsername" placeholder="Enter target username" required>
+
+      <label for="state">New State:</label>
+      <select id="state" name="state" required>
+        <option value="" disabled selected>Select new state</option>
+        <option value="ATIVADA">ATIVADA</option>
+        <option value="DESATIVADA">DESATIVADA</option>
+        <option value="SUSPENSA">SUSPENSA</option>
+      </select>
+
+      <button type="submit">Change State</button>
+    </form>
+    <div class="back-link">
+      <a href="dashboard.html">Back to Dashboard</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('changeStateForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const data = {
+        targetUsername: document.getElementById('targetUsername').value,
+        state: document.getElementById('state').value
+      };
+
+      fetch('/rest/changeState', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + localStorage.getItem('authToken')
+        },
+        body: JSON.stringify(data)
+      })
+      .then(response => response.json())
+      .then(result => alert(result))
+      .catch(error => console.error('Error:', error));
+    });
+  </script>
+</body>
+</html>
